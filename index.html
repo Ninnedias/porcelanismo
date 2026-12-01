@@ -87,13 +87,13 @@ img{display:block;max-width:100%;height:auto}
 .escura .guirlanda{position:absolute;left:3%;width:94%;aspect-ratio:2200/636;top:calc(var(--vw)*-21);pointer-events:none;z-index:1;background:url(img/g-tropical.webp) center top/100% auto no-repeat;filter:drop-shadow(0 10px 10px rgba(6,22,19,.35))}
 @media(min-width:768px){.escura .guirlanda{left:0;width:100%;aspect-ratio:auto;height:131px;top:-100px;background-size:452px auto;background-repeat:repeat-x}}
 
-.noite{z-index:2;padding:calc(var(--vw)*20) 30px 76px}
+.noite{z-index:2;padding:calc(var(--vw)*8) 30px 64px}
 .vinheta{display:block;width:54px;height:64px;margin:0 auto 12px;background:var(--ouro-claro);-webkit-mask:url(img/heliconia-traco.svg) center/contain no-repeat;mask:url(img/heliconia-traco.svg) center/contain no-repeat}
 .bolas{position:absolute;inset:0 0 auto;height:200px;pointer-events:none;z-index:1;max-width:520px;margin:0 auto}
 .bola{position:absolute;left:var(--x);top:0;width:2px;height:var(--fio);background:linear-gradient(var(--ouro-claro),var(--ouro));transform-origin:50% 0}
 .bola::before{content:"";position:absolute;left:50%;top:100%;width:calc(var(--r) * .5);height:calc(var(--r) * .32);transform:translateX(-50%);border-radius:2px;background:linear-gradient(90deg,#8E6820,#E3C98A 45%,#8E6820)}
 .bola::after{content:"";position:absolute;left:50%;top:calc(100% + var(--r) * .28);width:var(--r);height:var(--r);transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFD2C8 0%,#E2453A 18%,#B3141B 55%,#5E0710 100%);box-shadow:0 10px 16px rgba(6,16,14,.45),inset -3px -5px 8px rgba(40,0,6,.45)}
-.noite .col{padding-top:70px}
+.noite .col{padding-top:46px}
 .noite h2{color:var(--ouro-claro);font-size:min(calc(var(--vw)*12.5),58px);font-weight:500;padding-bottom:.08em}
 .noite .sub{color:var(--porcelana);max-width:15em;margin:6px auto 34px}
 .contagem{display:grid;grid-template-columns:repeat(4,1fr);max-width:340px;margin:0 auto}
@@ -106,7 +106,7 @@ img{display:block;max-width:100%;height:auto}
 @media(max-width:360px){.noite{padding-left:16px;padding-right:16px}}
 
 /* tarde (clara) */
-.tarde{position:relative;background:radial-gradient(120% 50% at 50% 30%,var(--brilho) 0%,rgba(255,255,255,0) 60%),var(--grao),var(--porcelana);padding:84px 30px calc(var(--vw)*21 + 44px);text-align:center}
+.tarde{position:relative;background:radial-gradient(120% 50% at 50% 30%,var(--brilho) 0%,rgba(255,255,255,0) 60%),var(--grao),var(--porcelana);padding:44px 30px calc(var(--vw)*21 + 44px);text-align:center}
 .tarde .palavra{position:absolute;left:-20px;right:-20px;text-align:center;top:-4px;font-size:min(calc(var(--vw)*22),104px);color:var(--ouro);white-space:nowrap;z-index:0}
 .tarde .slot-prato{z-index:1;width:46%;margin:calc(var(--vw)*26) auto 0;touch-action:pan-y;cursor:grab}
 .tarde .slot-prato:active{cursor:grabbing}
