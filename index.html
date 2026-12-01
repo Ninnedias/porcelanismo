@@ -226,6 +226,9 @@ const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const temGsap = !!window.gsap;
 window.estadoPrato = { modo: "lacre", lift: 0, saida: 0, giro: 0, vel: 0, giroScroll: 0, calmo };
 raiz.classList.add("js");
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+scrollTo(0, 0);
+addEventListener("pageshow", ev => { if (ev.persisted) location.reload(); });
 const modoImagem = location.hash === "#imagem";
 if (modoImagem) { raiz.classList.add("modo-imagem"); document.body.classList.remove("fechado"); }
 
@@ -287,20 +290,20 @@ function abrir() {
   };
   const [topo, esq, dir, baixo] = ["topo", "esq", "dir", "baixo"].map(n => env.querySelector(`[data-aba="${n}"]`));
   env.classList.add("abrindo");
-  const tl = gsap.timeline({ defaults: { ease: "power2.inOut" }, onComplete: terminar });
-  tl.to(".env-toque", { opacity: 0, y: 10, duration: .25, ease: "power1.out" }, 0)
-    .to(e, { lift: 1, giro: e.giro + Math.PI * 2, duration: .9, ease: "power2.out" }, 0)
-    .to(topo, { rotationX: 168, duration: 1.05, onUpdate: escurece(topo) }, .2)
-    .to(e, { saida: 1, duration: .85, ease: "power2.in", onComplete: () => { e.modo = "tarde"; e.saida = 0; e.lift = 0; } }, .55)
-    .to(esq, { rotationY: -164, duration: .95, onUpdate: escurece(esq) }, .5)
-    .to(dir, { rotationY: 164, duration: .95, onUpdate: escurece(dir) }, .5)
-    .to(baixo, { rotationX: -168, duration: .95, onUpdate: escurece(baixo) }, .72)
-    .to(".env-fundo", { opacity: 0, duration: .7, ease: "power1.out" }, .75)
-    .add(() => document.body.classList.remove("fechado"), 1.2)
-    .set(env, { pointerEvents: "none" }, 1.3)
-    .to(".capa .col", { y: 0, scale: 1, duration: 1.2, ease: "power3.out" }, .7)
-    .to(ramo, { clipPath: "inset(0% 0 0 0)", duration: 1.4, ease: "power3.out" }, 1.25)
-    .to(capaEntra, { opacity: 1, y: 0, duration: .8, stagger: .09, ease: "power3.out" }, 1.35);
+  const tl = gsap.timeline({ defaults: { ease: "sine.inOut" }, onComplete: terminar });
+  tl.to(".env-toque", { opacity: 0, y: 6, duration: .6, ease: "sine.out" }, 0)
+    .to(e, { lift: 1, giro: e.giro + Math.PI * .5, duration: 1.6, ease: "sine.out" }, 0)
+    .to(topo, { rotationX: 168, duration: 1.9, onUpdate: escurece(topo) }, .35)
+    .to(e, { saida: 1, duration: 1.6, ease: "sine.in", onComplete: () => { e.modo = "tarde"; e.saida = 0; e.lift = 0; } }, 1.0)
+    .to(esq, { rotationY: -164, duration: 1.8, onUpdate: escurece(esq) }, .95)
+    .to(dir, { rotationY: 164, duration: 1.8, onUpdate: escurece(dir) }, .95)
+    .to(baixo, { rotationX: -168, duration: 1.8, onUpdate: escurece(baixo) }, 1.35)
+    .to(".env-fundo", { opacity: 0, duration: 1.4, ease: "sine.out" }, 1.5)
+    .add(() => document.body.classList.remove("fechado"), 2.2)
+    .set(env, { pointerEvents: "none" }, 2.3)
+    .to(".capa .col", { y: 0, scale: 1, duration: 1.8, ease: "sine.out" }, 1.5)
+    .to(ramo, { clipPath: "inset(0% 0 0 0)", duration: 2, ease: "sine.out" }, 2.1)
+    .to(capaEntra, { opacity: 1, y: 0, duration: 1.2, stagger: .15, ease: "sine.out" }, 2.2);
 }
 env.addEventListener("click", abrir);
 env.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); abrir(); } });
