@@ -20,7 +20,7 @@
   --ouro:#A37A2C;--ouro-claro:#E3C98A;--ouro-texto:#EDD9A6;--ouro-fio:#C9A04A;--fio:#8E6820;
   --aba-cima:#1F4A44;--aba-lado:#173A34;--aba-baixo:#1B4039;--fundo-env:#11302B;--luz-env:#24504A;--brilho:#FFFFFF;
   --rasgo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 40' preserveAspectRatio='none'%3E%3Cfilter id='p' x='-5%25' y='-50%25' width='110%25' height='200%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .3' numOctaves='2' seed='7'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='22' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Crect x='-60' y='14' width='1120' height='80' filter='url(%23p)'/%3E%3C/svg%3E");
-  --linho:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='l' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .8' numOctaves='2' seed='3' stitchTiles='stitch' result='h'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .03' numOctaves='2' seed='8' stitchTiles='stitch' result='v'/%3E%3CfeBlend in='h' in2='v' mode='screen'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .98 0 0 0 0 .92 .32 0 0 0 -.14'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E");
+  --linho:url(img/linho-tile.png);
   --grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box;margin:0}
@@ -50,6 +50,7 @@ img{display:block;max-width:100%;height:auto}
 .aba svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .aba-topo{transform-origin:50% 0;--tom:linear-gradient(180deg,var(--aba-cima) 0%,var(--verde) 100%);filter:drop-shadow(0 12px 18px rgba(6,16,14,.5))}
 .aba-baixo{transform-origin:50% 100%;--tom:linear-gradient(0deg,var(--aba-lado) 0%,var(--aba-baixo) 100%);filter:drop-shadow(0 -10px 20px rgba(6,16,14,.45))}
+.abrindo .aba{filter:none!important}
 .aba-esq{transform-origin:0 50%;--tom:linear-gradient(90deg,var(--fundo-env) 0%,var(--aba-lado) 100%);filter:drop-shadow(10px 0 16px rgba(6,16,14,.45))}
 .aba-dir{transform-origin:100% 50%;--tom:linear-gradient(270deg,var(--fundo-env) 0%,var(--aba-lado) 100%);filter:drop-shadow(-10px 0 16px rgba(6,16,14,.45))}
 .env-nome{position:absolute;left:0;right:0;top:9%;text-align:center;color:var(--porcelana);font-size:min(14vw,64px);white-space:nowrap;padding-top:.1em;text-shadow:0 2px 10px rgba(6,22,19,.35)}
@@ -285,6 +286,7 @@ function abrir() {
     el.style.setProperty("--escuro", (Math.sin(Math.abs(gsap.getProperty(el, eixo)) * Math.PI / 180) * .5).toFixed(3));
   };
   const [topo, esq, dir, baixo] = ["topo", "esq", "dir", "baixo"].map(n => env.querySelector(`[data-aba="${n}"]`));
+  env.classList.add("abrindo");
   const tl = gsap.timeline({ defaults: { ease: "power2.inOut" }, onComplete: terminar });
   tl.to(".env-toque", { opacity: 0, y: 10, duration: .25, ease: "power1.out" }, 0)
     .to(e, { lift: 1, giro: e.giro + Math.PI * 2, duration: .9, ease: "power2.out" }, 0)
@@ -417,7 +419,7 @@ function iniciar() {
   const tex = new THREE.TextureLoader().load("img/prato-textura.jpg", () => { pronto = true; });
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = r.capabilities.getMaxAnisotropy();
-  const esmalte = new THREE.MeshPhysicalMaterial({ map: tex, roughness: .55, envMapIntensity: .62, clearcoat: .3, clearcoatRoughness: .1, side: THREE.DoubleSide });
+  const esmalte = new THREE.MeshStandardMaterial({ map: tex, roughness: .55, envMapIntensity: .62, side: THREE.DoubleSide });
   const prato = new THREE.Mesh(geo, esmalte);
   const aro = new THREE.Mesh(new THREE.TorusGeometry(.996, .011, 12, 200), new THREE.MeshStandardMaterial({ color: 0xd2ab55, metalness: 1, roughness: .22 }));
   aro.rotation.x = Math.PI / 2;
@@ -438,7 +440,7 @@ function iniciar() {
 
   function medir() {
     w = innerWidth; h = innerHeight;
-    r.setPixelRatio(Math.min(devicePixelRatio, w > 800 ? 1.5 : 2));
+    r.setPixelRatio(Math.min(devicePixelRatio, 1.5));
     r.setSize(w, h, false);
     cam.aspect = w / h;
     cam.updateProjectionMatrix();
